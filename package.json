@@ -1,0 +1,9 @@
+{
+  "name": "acme-analytics",
+  "version": "0.1.0",
+  "description": "Metrics for the Acme storefront dashboard",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}
