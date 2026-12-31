@@ -16,6 +16,13 @@ export function averageOrderValue(orderTotals) {
   return sum / orderTotals.length;
 }
 
+// Takes the number of orders for each customer who ordered at least once.
+export function repeatCustomerRate(customerOrderCounts) {
+  if (customerOrderCounts.length === 0) return 0;
+  const repeat = customerOrderCounts.filter((count) => count > 1).length;
+  return repeat / customerOrderCounts.length;
+}
+
 export function formatPercent(ratio, digits = 1) {
   return `${(ratio * 100).toFixed(digits)}%`;
 }

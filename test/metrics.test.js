@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { averageOrderValue, cartAbandonmentRate, conversionRate, formatPercent } from "../src/metrics.js";
+import { averageOrderValue, cartAbandonmentRate, conversionRate, formatPercent, repeatCustomerRate } from "../src/metrics.js";
 
 test("conversion rate is orders over visits", () => {
   assert.equal(conversionRate(200, 10), 0.05);
@@ -41,4 +41,20 @@ test("cart abandonment never goes below 0 when orders exceed carts", () => {
 test("a ratio reads as a percent", () => {
   assert.equal(formatPercent(0.0525), "5.3%");
   assert.equal(formatPercent(0.5, 0), "50%");
+});
+
+test("repeat customer rate is the share of customers with more than one order", () => {
+  assert.equal(repeatCustomerRate([1, 2, 3, 1]), 0.5);
+});
+
+test("repeat customer rate with no customers is 0", () => {
+  assert.equal(repeatCustomerRate([]), 0);
+});
+
+test("repeat customer rate is 0 when nobody ordered twice", () => {
+  assert.equal(repeatCustomerRate([1, 1, 1]), 0);
+});
+
+test("repeat customer rate is 1 when everybody ordered twice", () => {
+  assert.equal(repeatCustomerRate([2, 5, 3]), 1);
 });
