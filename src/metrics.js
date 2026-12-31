@@ -5,6 +5,11 @@ export function conversionRate(visits, orders) {
   return orders / visits;
 }
 
+export function cartAbandonmentRate(cartsStarted, orders) {
+  if (cartsStarted <= 0) return 0;
+  return Math.min(1, Math.max(0, 1 - orders / cartsStarted));
+}
+
 export function averageOrderValue(orderTotals) {
   if (orderTotals.length === 0) return 0;
   const sum = orderTotals.reduce((total, value) => total + value, 0);
